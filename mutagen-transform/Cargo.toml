@@ -10,6 +10,6 @@ mutagen-core = { path = "../mutagen-core" }
 proc-macro2 = "1.0.29"
 
 [lib]
-proc_macro = true
+proc-macro = true
 doctest = false
 test = false

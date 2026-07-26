@@ -40,7 +40,12 @@ impl Mutation {
         let fn_name = context.fn_name.clone();
         let start = span.start();
         let end = span.end();
-        let source_file = span.unwrap().source_file().path();
+        let file_str = span.file();
+        let source_file = if file_str == "<token stream>" || file_str.is_empty() {
+            PathBuf::new()
+        } else {
+            PathBuf::from(file_str)
+        };
         let location_in_file = format!(
             "{}:{}-{}:{}",
             start.line, start.column, end.line, end.column
